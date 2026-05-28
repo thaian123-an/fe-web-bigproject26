@@ -1,0 +1,1287 @@
+:root {
+  font-family: Inter, Arial, Helvetica, sans-serif;
+
+  --color-black: #000000;
+  --color-primary: #111827;
+  --color-white: #ffffff;
+  --color-bg: #f6f7f9;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-success-bg: #dcfce7;
+  --color-success-text: #166534;
+  --color-warning-bg: #fef3c7;
+  --color-warning-text: #92400e;
+  --color-error-bg: #fee2e2;
+  --color-error-text: #991b1b;
+  --shadow-soft: 0 18px 45px rgba(17, 24, 39, 0.08);
+  --radius-card: 24px;
+
+  color: var(--color-primary);
+  background: var(--color-bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-primary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* =========================
+   Shared buttons
+========================= */
+
+.primary-button,
+.secondary-button,
+.danger-button,
+.auth-main-button {
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-weight: 800;
+  transition: 0.18s ease;
+}
+
+.primary-button,
+.auth-main-button {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.primary-button:hover,
+.auth-main-button:hover {
+  background: var(--color-black);
+}
+
+.secondary-button {
+  background: var(--color-white);
+  color: var(--color-primary);
+  border: 1px solid var(--color-gray-300);
+}
+
+.secondary-button:hover {
+  background: var(--color-gray-50);
+}
+
+.danger-button {
+  background: var(--color-error-bg);
+  color: var(--color-error-text);
+}
+
+/* =========================
+   Auth pages
+========================= */
+
+.auth-cardly-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(360px, 0.9fr) minmax(520px, 1.1fr);
+  background: #f8f9fa;
+}
+
+.auth-left-visible {
+  min-height: 100vh;
+  padding: 56px 52px;
+  background: var(--color-primary);
+  color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.auth-brand span {
+  color: var(--color-white) !important;
+}
+
+.auth-brand-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background: var(--color-white);
+  color: var(--color-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.auth-brand-icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+.auth-left-content {
+  max-width: 520px;
+}
+
+.auth-left-content h1 {
+  margin: 0 0 18px;
+  color: var(--color-white) !important;
+  font-size: 48px;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.auth-left-content p,
+.auth-left-note {
+  margin: 0;
+  color: #d1d5db !important;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.auth-feature-list {
+  margin-top: 34px;
+  display: grid;
+  gap: 14px;
+}
+
+.auth-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #f9fafb !important;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.auth-feature-item span {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--color-white) !important;
+  color: var(--color-primary) !important;
+  display: grid;
+  place-items: center;
+}
+
+.auth-right {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 42px 24px;
+}
+
+.auth-card,
+.auth-mobile-form {
+  position: relative;
+  width: min(100%, 560px);
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 32px;
+  padding: 46px 44px;
+  box-shadow: 0 24px 70px rgba(17, 24, 39, 0.1);
+}
+
+.auth-mobile-form h2,
+.auth-card h2 {
+  margin: 0 0 22px;
+  text-align: center;
+  color: var(--color-primary);
+  font-size: 48px;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.auth-mobile-form > p,
+.auth-card > p {
+  margin: 0 0 34px;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 22px;
+  line-height: 1.45;
+}
+
+.auth-form {
+  display: grid;
+  gap: 18px;
+}
+
+.auth-divider {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 22px;
+  align-items: center;
+  margin: 0 0 34px;
+}
+
+.auth-divider span {
+  height: 1px;
+  background: var(--color-gray-200);
+}
+
+.auth-divider em {
+  color: var(--color-gray-500);
+  font-style: normal;
+  font-size: 18px;
+}
+
+.form-group {
+  display: grid;
+  gap: 8px;
+}
+
+.form-group label {
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.form-group input {
+  width: 100%;
+  min-height: 54px;
+  border: 1px solid var(--color-gray-300);
+  border-radius: 16px;
+  padding: 0 16px;
+  color: var(--color-primary);
+  background: var(--color-white);
+  outline: none;
+  font-size: 16px;
+}
+
+.form-group input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(17, 24, 39, 0.08);
+}
+
+.icon-input-group {
+  position: relative;
+}
+
+.icon-input-group label {
+  display: none;
+}
+
+.icon-input-group .input-icon {
+  position: absolute;
+  left: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  color: var(--color-gray-600);
+  font-size: 24px;
+  text-align: center;
+  z-index: 1;
+}
+
+.icon-input-group input {
+  min-height: 68px !important;
+  border: 2px solid #7b8588 !important;
+  border-radius: 18px !important;
+  padding-left: 70px !important;
+  font-size: 22px !important;
+  font-weight: 500;
+}
+
+.icon-input-group input::placeholder {
+  color: var(--color-gray-600);
+  opacity: 0.95;
+}
+
+.password-input-group {
+  position: relative;
+}
+
+.password-input-group input {
+  padding-right: 72px !important;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #a3a3a3;
+  display: grid;
+  place-items: center;
+}
+
+.password-toggle-btn:hover {
+  color: var(--color-gray-600);
+}
+
+.password-toggle-btn svg {
+  width: 30px;
+  height: 30px;
+}
+
+.password-toggle-btn svg path,
+.password-toggle-btn svg circle {
+  stroke: currentColor;
+}
+
+.password-toggle-btn svg path[fill="currentColor"],
+.password-toggle-btn svg circle[fill="currentColor"] {
+  fill: currentColor !important;
+  stroke: none !important;
+}
+
+.forgot-row {
+  text-align: right;
+  margin-top: 2px;
+}
+
+.forgot-row a {
+  color: var(--color-gray-500);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.forgot-row a:hover {
+  color: var(--color-primary);
+}
+
+.auth-main-button {
+  min-height: 68px;
+  border-radius: 18px !important;
+  font-size: 22px;
+  font-weight: 900;
+  margin-top: 10px;
+}
+
+.auth-main-button:disabled {
+  background: #dcdcdc !important;
+  color: #8b9397 !important;
+  box-shadow: none !important;
+}
+
+.auth-bottom-text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 42px;
+  font-size: 20px;
+  color: var(--color-primary);
+}
+
+.auth-bottom-text a,
+.auth-inline-link,
+.auth-links a {
+  color: var(--color-gray-500);
+  font-weight: 900;
+}
+
+.auth-bottom-text a:hover,
+.auth-inline-link:hover,
+.auth-links a:hover {
+  color: var(--color-primary);
+}
+
+.auth-back-button {
+  position: absolute;
+  top: 26px;
+  left: 28px;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 38px;
+  font-weight: 900;
+}
+
+.form-error {
+  color: #b91c1c;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.form-success {
+  color: #047857;
+  background: #e1f5ee;
+  border: 1px solid #b7ead8;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.otp-input {
+  text-align: center;
+  letter-spacing: 0.4em;
+  font-size: 22px !important;
+  font-weight: 900;
+}
+
+/* =========================
+   Cardly mockup dashboard
+========================= */
+
+.cardly-web-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  background: var(--color-bg);
+  color: var(--color-primary);
+}
+
+.cardly-sidebar {
+  background: var(--color-primary);
+  color: var(--color-white);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.cardly-logo,
+.cardly-user-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cardly-logo-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: var(--color-white);
+  color: var(--color-primary);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+}
+
+.cardly-logo strong,
+.cardly-user-box strong {
+  display: block;
+}
+
+.cardly-logo span,
+.cardly-user-box span,
+.cardly-plan-card p {
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.cardly-nav {
+  display: grid;
+  gap: 8px;
+}
+
+.cardly-nav button,
+.cardly-logout-btn {
+  border: 0;
+  background: transparent;
+  color: #d1d5db;
+  padding: 12px 14px;
+  border-radius: 14px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cardly-nav button.active,
+.cardly-nav button:hover,
+.cardly-logout-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-white);
+}
+
+.cardly-plan-card {
+  margin-top: auto;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.cardly-plan-card span {
+  font-size: 12px;
+  color: #93c5fd;
+}
+
+.cardly-plan-card strong {
+  display: block;
+  margin: 6px 0;
+}
+
+.cardly-main {
+  padding: 28px;
+  overflow: auto;
+}
+
+.cardly-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.cardly-kicker {
+  color: var(--color-gray-500);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cardly-topbar h1 {
+  margin: 4px 0 0;
+  font-size: 28px;
+}
+
+.cardly-search {
+  width: min(420px, 100%);
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 16px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cardly-search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  padding: 14px 0;
+  background: transparent;
+}
+
+.cardly-content-stack {
+  display: grid;
+  gap: 20px;
+}
+
+.cardly-hero-row,
+.cardly-upload-layout,
+.cardly-detail-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+}
+
+.cardly-detail-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.cardly-hero-card,
+.cardly-panel,
+.cardly-stat-card,
+.cardly-business-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-card);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.cardly-hero-card,
+.cardly-panel,
+.cardly-stat-card {
+  padding: 22px;
+}
+
+.cardly-hero-card {
+  padding: 30px;
+}
+
+.cardly-hero-card h2 {
+  max-width: 680px;
+  margin: 10px 0;
+  font-size: 34px;
+  line-height: 1.15;
+}
+
+.cardly-hero-card p,
+.cardly-stat-card p,
+.cardly-contact-card p,
+.cardly-ai-summary {
+  color: var(--color-gray-500);
+}
+
+.cardly-hero-actions,
+.cardly-action-row,
+.cardly-danger-row,
+.cardly-filter-row,
+.cardly-tag-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cardly-hero-actions {
+  margin-top: 22px;
+}
+
+.cardly-hero-actions button,
+.cardly-panel-header button,
+.cardly-extracted-form button,
+.cardly-add-form button,
+.cardly-danger-row button,
+.cardly-extract-btn {
+  border: 0;
+  background: var(--color-primary);
+  color: var(--color-white);
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-weight: 800;
+}
+
+.cardly-hero-actions button.secondary {
+  background: var(--color-gray-100);
+  color: var(--color-primary);
+}
+
+.cardly-business-card {
+  min-height: 230px;
+  padding: 24px;
+  color: var(--color-white);
+  background: linear-gradient(135deg, #111827, #374151);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cardly-business-card-top,
+.cardly-business-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  color: #d1d5db;
+  font-size: 13px;
+}
+
+.cardly-business-card h3 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.cardly-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.cardly-stat-card span {
+  color: var(--color-gray-500);
+}
+
+.cardly-stat-card strong {
+  display: block;
+  font-size: 34px;
+  margin: 8px 0;
+}
+
+.cardly-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.cardly-panel-header h2,
+.cardly-panel h2,
+.cardly-panel h3 {
+  margin: 4px 0 0;
+}
+
+.cardly-recent-grid,
+.cardly-sample-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.cardly-sample-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.cardly-contact-card,
+.cardly-sample-grid button {
+  border: 1px solid var(--color-gray-200);
+  background: var(--color-white);
+  border-radius: 18px;
+  padding: 16px;
+  text-align: left;
+  display: grid;
+  gap: 12px;
+}
+
+.cardly-contact-card:hover,
+.cardly-contact-table-row:hover,
+.cardly-sample-grid button:hover,
+.cardly-sample-grid button.active {
+  background: var(--color-gray-50);
+  border-color: var(--color-primary);
+}
+
+.cardly-sample-grid img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--color-gray-200);
+}
+
+.cardly-sample-grid span,
+.cardly-contact-card span,
+.cardly-contact-card p {
+  color: var(--color-gray-500);
+}
+
+.cardly-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: var(--color-primary);
+  color: var(--color-white);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+}
+
+.cardly-avatar.small {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.cardly-avatar.large {
+  width: 76px;
+  height: 76px;
+  border-radius: 24px;
+  font-size: 24px;
+}
+
+.verified,
+.review {
+  width: fit-content;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.verified {
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+.review {
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
+}
+
+.cardly-filter-row {
+  margin-bottom: 18px;
+}
+
+.cardly-filter-row button {
+  border: 1px solid var(--color-gray-200);
+  background: var(--color-white);
+  color: var(--color-gray-700);
+  border-radius: 999px;
+  padding: 9px 14px;
+}
+
+.cardly-filter-row button.active {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.cardly-contact-table {
+  display: grid;
+  gap: 8px;
+}
+
+.cardly-contact-table-head,
+.cardly-contact-table-row {
+  display: grid;
+  grid-template-columns: 2fr 1.3fr 1fr 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.cardly-contact-table-head {
+  color: var(--color-gray-500);
+  font-size: 13px;
+  padding: 0 14px 8px;
+}
+
+.cardly-contact-table-row {
+  width: 100%;
+  border: 1px solid var(--color-gray-200);
+  background: var(--color-white);
+  border-radius: 16px;
+  padding: 14px;
+  text-align: left;
+}
+
+.contact-main-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-main-cell strong,
+.contact-main-cell small {
+  display: block;
+}
+
+.contact-main-cell small {
+  color: var(--color-gray-500);
+}
+
+.cardly-back-btn {
+  width: fit-content;
+  border: 0;
+  background: var(--color-white);
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+
+.cardly-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cardly-detail-header h2 {
+  margin: 8px 0 4px;
+}
+
+.cardly-detail-header p {
+  color: var(--color-gray-500);
+  margin: 0;
+}
+
+.cardly-action-row {
+  margin-top: 20px;
+}
+
+.cardly-action-row a {
+  background: var(--color-gray-100);
+  color: var(--color-primary);
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 800;
+}
+
+.cardly-info-list {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+}
+
+.cardly-info-list div {
+  display: grid;
+  gap: 4px;
+}
+
+.cardly-info-list dt {
+  color: var(--color-gray-500);
+  font-size: 13px;
+}
+
+.cardly-info-list dd {
+  margin: 0;
+  color: var(--color-primary);
+  word-break: break-word;
+}
+
+.cardly-tag-row span {
+  background: #eef2ff;
+  color: #3730a3;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.cardly-simple-list {
+  margin: 14px 0 0;
+  padding-left: 20px;
+  color: var(--color-gray-700);
+}
+
+.cardly-danger-row {
+  justify-content: flex-end;
+}
+
+.cardly-danger-row button.danger,
+.cardly-settings-list button.danger {
+  background: var(--color-error-bg);
+  color: var(--color-error-text);
+}
+
+.cardly-upload-flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.cardly-upload-flow div {
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-gray-500);
+}
+
+.cardly-upload-flow div.active {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.cardly-upload-flow strong {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-white);
+  display: grid;
+  place-items: center;
+}
+
+.cardly-card-image-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.cardly-card-image-grid.single-column {
+  grid-template-columns: 1fr;
+}
+
+.cardly-card-image-grid div {
+  display: grid;
+  gap: 8px;
+}
+
+.cardly-card-image-grid span {
+  color: var(--color-gray-500);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.cardly-card-image-grid img {
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  background: var(--color-gray-50);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 18px;
+  padding: 8px;
+}
+
+.cardly-extract-btn {
+  margin-top: 18px;
+  width: 100%;
+}
+
+.cardly-preview-empty {
+  background: var(--color-gray-50);
+  border-radius: 18px;
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--color-gray-500);
+}
+
+.cardly-loading-box {
+  display: grid;
+  place-items: center;
+  gap: 14px;
+}
+
+.cardly-spinner {
+  width: 34px;
+  height: 34px;
+  border: 4px solid var(--color-gray-200);
+  border-top-color: var(--color-primary);
+  border-radius: 999px;
+  animation: cardly-spin 0.8s linear infinite;
+}
+
+@keyframes cardly-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cardly-extracted-form,
+.cardly-add-form {
+  display: grid;
+  gap: 14px;
+}
+
+.cardly-add-form {
+  grid-template-columns: 1fr 1fr;
+}
+
+.cardly-add-form .full {
+  grid-column: 1 / -1;
+}
+
+.cardly-extracted-form label,
+.cardly-add-form label {
+  display: grid;
+  gap: 7px;
+  color: var(--color-gray-700);
+  font-weight: 800;
+}
+
+.cardly-extracted-form input,
+.cardly-add-form input {
+  border: 1px solid var(--color-gray-200);
+  border-radius: 14px;
+  padding: 12px 14px;
+  outline: none;
+}
+
+.cardly-extracted-form input:focus,
+.cardly-add-form input:focus {
+  border-color: var(--color-primary);
+}
+
+.cardly-settings-layout {
+  display: grid;
+  gap: 18px;
+  max-width: 720px;
+}
+
+.cardly-settings-list {
+  display: grid;
+  gap: 10px;
+}
+
+.cardly-settings-list button {
+  border: 1px solid var(--color-gray-200);
+  background: var(--color-white);
+  padding: 14px;
+  border-radius: 16px;
+  text-align: left;
+}
+
+.cardly-version {
+  text-align: center;
+  color: var(--color-gray-500);
+}
+
+.empty-state {
+  text-align: center;
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 1100px) {
+  .cardly-sample-grid,
+  .cardly-recent-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 980px) {
+  .auth-cardly-page,
+  .cardly-web-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-left-visible {
+    display: none;
+  }
+
+  .auth-right {
+    padding: 22px 16px;
+  }
+
+  .auth-mobile-form,
+  .auth-card {
+    width: min(100%, 520px);
+  }
+
+  .cardly-sidebar {
+    min-height: auto;
+  }
+
+  .cardly-topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cardly-hero-row,
+  .cardly-upload-layout,
+  .cardly-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cardly-dashboard-grid,
+  .cardly-upload-flow,
+  .cardly-sample-grid,
+  .cardly-recent-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cardly-contact-table-head {
+    display: none;
+  }
+
+  .cardly-contact-table-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cardly-add-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .auth-mobile-form,
+  .auth-card {
+    padding: 34px 24px;
+    border-radius: 26px;
+  }
+
+  .auth-mobile-form h2,
+  .auth-card h2 {
+    font-size: 38px;
+  }
+
+  .auth-mobile-form > p,
+  .auth-card > p {
+    font-size: 18px;
+  }
+
+  .icon-input-group input {
+    font-size: 18px !important;
+  }
+
+  .auth-bottom-text {
+    font-size: 17px;
+    flex-wrap: wrap;
+  }
+
+  .cardly-main {
+    padding: 18px;
+  }
+}
+.auth-text-button {
+  border: 0;
+  background: transparent;
+  color: #6b7280;
+  font-size: 20px;
+  font-weight: 900;
+  padding: 0;
+}
+
+.auth-text-button:hover {
+  color: #111827;
+}
+
+.auth-secondary-full {
+  width: 100%;
+  min-height: 58px;
+  border-radius: 18px !important;
+  font-size: 18px;
+  font-weight: 900;
+}
+.auth-bottom-separated {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+  flex-wrap: wrap;
+}
+
+.auth-bottom-separated a,
+.auth-bottom-separated button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 130px;
+  text-align: center;
+}
+
+.auth-text-button {
+  border: 0;
+  background: transparent;
+  color: #6b7280;
+  font-size: 20px;
+  font-weight: 900;
+  padding: 0;
+}
+
+.auth-text-button:hover {
+  color: #111827;
+}
+
+.auth-secondary-full {
+  width: 100%;
+  min-height: 58px;
+  border-radius: 18px !important;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.input-icon svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.password-toggle-btn {
+  z-index: 2;
+}
